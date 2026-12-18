@@ -7,10 +7,10 @@ Kişisel bir prototip; mimarisi ve kodu bana ait. App Store'a çıkmayacak. iPho
 ## Ne yapıyor
 
 ### Tabelayı okur
-Gözlüğün kamerasından gelen kare Apple Vision ile okunur (Türkçe ve İngilizce). Okunan satırlar arasından dükkânın adı olabilecekler seçilir; fiyatlar, telefon numaraları, "AÇIK" yazıları, Coca-Cola gibi tek başına marka yazıları ve kapı notları elenir. Her satırın neden seçildiği ya da elendiği ekranda görünür.
+Gözlüğün kamerasından gelen kare Apple Vision ile okunur: Türkçe, İngilizce, Fransızca, İspanyolca ve İtalyanca. Okunan satırlar arasından dükkânın adı olabilecekler seçilir; fiyatlar, telefon numaraları, "AÇIK" yazıları, Coca-Cola gibi tek başına marka yazıları ve kapı notları elenir. Her satırın neden seçildiği ya da elendiği ekranda görünür.
 
 ### Önce konum, sonra tabela
-Kullanıcı zaten mekânın önünde durduğu için en güçlü kanıt konumdur. Çevredeki yerler OpenStreetMap'ten alınır: 50–100 m içindeki dükkânlar ve 500 m içindeki ünlü yapılar. Tabeladaki ad bu kısa listeden birini seçer. Ad okunamazsa tabeladaki tür kelimesi (BURGER, ECZANE, CAMİİ) bakar; o da yoksa çevredeki en belirgin ünlü yapı önerilir.
+Kullanıcı zaten mekânın önünde durduğu için en güçlü kanıt konumdur. Çevredeki yerler OpenStreetMap'ten alınır: 50–100 m içindeki dükkânlar ve 500 m içindeki ünlü yapılar. Tabeladaki ad bu kısa listeden birini seçer. Ad okunamazsa tabeladaki tür kelimesi (BURGER, ECZANE, CAMİİ, BOULANGERIE, TRATTORIA, MUSEO) bakar; o da yoksa çevredeki en belirgin ünlü yapı önerilir.
 
 ### Baktığın yön
 Tabela yoksa baktığın yönün ±20° içindeki yerlere bakılır. Yön önce gözlüğün kendi hareket sensörlerinden (DAT Motion) alınır; gözlük veri göndermiyorsa telefonun pusulasına dönülür.
@@ -42,8 +42,8 @@ Swift 6 ve SwiftUI. Meta'nın DAT SDK'sı dışında üçüncü parti kütüphan
 | --- | --- |
 | Gözlük | Meta DAT SDK: tek bir `DeviceSession` üzerinden kamera akışı, gözlük tuşu (Inputs) ve hareket sensörleri (Motion). Gözlük olmadan `MockDeviceKit` ile aynı kod yolu çalışır. |
 | Kamera kaynağı | Tek bir `CameraSource` protokolü, iki uygulaması: gözlük (DAT `Stream`) ve iPhone kamerası (`AVCaptureSession`). Kaynak yalnızca en yeni kareyi tutar; OCR kendi hızında örnekler, yavaş bir okuma kuyruk biriktirmez. |
-| Metin okuma | Apple Vision, `tr-TR` + `en-US`, bir actor içinde, ana thread dışında. |
-| Tabela adayları | Kurallı bir eleme, ardından `0.55·boyut + 0.20·konum + 0.15·güven + 0.10·biçim` puanı. Kelime listeleri ayrı bir sözlükte; ayar yapmak mantığa dokunmaz. |
+| Metin okuma | Apple Vision, `tr-TR`, `en-US`, `fr-FR`, `es-ES`, `it-IT` (Türkçe önce), bir actor içinde, ana thread dışında. |
+| Tabela adayları | Kurallı bir eleme, ardından `0.55·boyut + 0.20·konum + 0.15·güven + 0.10·biçim` puanı. Kelime listeleri (kapı yazıları, saatler, markalar, tür kelimeleri) dil dil ayrı sözlüklerde; yeni bir dil eklemek mantığa dokunmaz. |
 | Yer verisi | OpenStreetMap Overpass API. Üç sunucu sırayla denenir; hata sayfaları ve haftalarca eski veriler ayıklanır, sunucu çökünce artan aralıklarla tekrar denenir. Çevrenin anlık görüntüsü önbellekte tutulur; eşleştirme her karede ağa gitmeden çalışır. |
 | Ad benzerliği | Türkçe harf katlamalı (ı/İ, ğ, ş) Levenshtein ve kelime eşleştirmesi. Yerin tüm adlarına bakılır (`name:tr`, `name:en`, `alt_name`, `brand`…), iki satıra bölünmüş tabela adları birleştirilerek de denenir. Berabere kalan ünlü yerlerde adın kaç dilde kayıtlı olduğu belirler. |
 | Açık mı | OSM'nin `opening_hours` etiketi uygulamada çözümlenir: gün aralıkları, gece yarısını geçen saatler, `24/7`, istisnalar. |
@@ -66,14 +66,14 @@ Eşleştirme, cevap metni ve istatistikler saf fonksiyonlar: aynı girdi her zam
 
 ## Test
 
-- GuideKit'te 138 birim testi: her eleme kuralı, ad benzerliği, her karar dalı, açılış saatleri, Google sonuçlarının yorumu, yön hesabı (24 eksen ve 3 koordinat çerçevesi), kayıt ve CSV.
+- GuideKit'te 149 birim testi: her eleme kuralı (Fransızca, İspanyolca ve İtalyanca tabelalar dahil), ad benzerliği, her karar dalı, açılış saatleri, Google sonuçlarının yorumu, yön hesabı (24 eksen ve 3 koordinat çerçevesi), kayıt ve CSV.
 - Gerçek Overpass cevaplarından kaydedilmiş yerler test verisi olarak kullanılıyor: İzmir Bornova, Sultanahmet, Eyfel Kulesi, Sagrada Família.
 - Google test verileri tamamen uydurma; gerçek Google cevabı repoya girmez.
 - Simülatörde gerçek ağ yerine kayıtlı cevapları sunan küçük bir yerel sunucu ve örnek tabela videolarıyla uçtan uca deneme.
 
 ## Sayılarla
 
-- Yaklaşık 10.600 satır Swift: uygulama 4.100, GuideKit 4.400, testler 2.100
+- Yaklaşık 10.900 satır Swift: uygulama 4.100, GuideKit 4.500, testler 2.300
 - 7 aşamada geliştirildi: gözlük ve canlı OCR, tabela seçimi, OpenStreetMap eşleştirmesi, sesli cevap, Google Places, yön konisi, ölçüm ekranı
 - İlk commit 15 Aralık 2026
 
