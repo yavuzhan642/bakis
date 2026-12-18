@@ -66,7 +66,7 @@ Eşleştirme, cevap metni ve istatistikler saf fonksiyonlar: aynı girdi her zam
 
 ## Test
 
-- GuideKit'te 149 birim testi: her eleme kuralı (Fransızca, İspanyolca ve İtalyanca tabelalar dahil), ad benzerliği, her karar dalı, açılış saatleri, Google sonuçlarının yorumu, yön hesabı (24 eksen ve 3 koordinat çerçevesi), kayıt ve CSV.
+- GuideKit'te 161 birim testi: her eleme kuralı (Fransızca, İspanyolca ve İtalyanca tabelalar dahil; Roma, Madrid ve Paris'ten gerçek kayıtlarla), ad benzerliği, her karar dalı, açılış saatleri, Google sonuçlarının yorumu, yön hesabı (24 eksen ve 3 koordinat çerçevesi), kayıt ve CSV.
 - Gerçek Overpass cevaplarından kaydedilmiş yerler test verisi olarak kullanılıyor: İzmir Bornova, Sultanahmet, Eyfel Kulesi, Sagrada Família.
 - Google test verileri tamamen uydurma; gerçek Google cevabı repoya girmez.
 - Simülatörde gerçek ağ yerine kayıtlı cevapları sunan küçük bir yerel sunucu ve örnek tabela videolarıyla uçtan uca deneme.
